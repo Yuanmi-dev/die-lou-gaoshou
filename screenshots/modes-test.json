@@ -1,0 +1,320 @@
+{
+ "checks": {
+  "mobile: fresh: modes locked with 破完 8 關解鎖": {
+   "ok": true,
+   "info": "闖關之後 | 無限模式 | 破完 8 關解鎖 | 每日挑戰　12/14 | 破完 8 關解鎖"
+  },
+  "mobile: fresh: modes below levels": {
+   "ok": true,
+   "info": null
+  },
+  "mobile: compat: old save kept & modes locked": {
+   "ok": true,
+   "info": [
+    "best",
+    "muted",
+    "extra_old_field",
+    "endless",
+    "daily"
+   ]
+  },
+  "mobile: cleared: modes unlocked & shown above levels": {
+   "ok": true,
+   "info": "闖關完成，接下來玩這個 | 無限模式 | 還沒玩過，越蓋越快 | 每日挑戰　12/14 | 今天還沒玩　連續 0 天"
+  },
+  "mobile: L8 win: primary button leads to endless": {
+   "ok": true,
+   "info": "挑戰無限模式"
+  },
+  "mobile: L8 primary click starts endless": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "floors": 0,
+    "t": 0.19999999999999998,
+    "u": 3.338
+   }
+  },
+  "mobile: endless result sheet shows score": {
+   "ok": true,
+   "info": "沒疊上　1 樓"
+  },
+  "mobile: endless: Enter restarts instantly (same mode)": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "floors": 0,
+    "t": 0.11666666666666665,
+    "u": 3.411
+   }
+  },
+  "mobile: ads disabled": {
+   "ok": true,
+   "info": null
+  },
+  "mobile: endless ramp: speed rises with progress": {
+   "ok": true,
+   "info": [
+    3.56,
+    3.78,
+    5.94,
+    7.4
+   ]
+  },
+  "mobile: endless best saved, not lowered by worse run, survives reload": {
+   "ok": true,
+   "info": [
+    26,
+    26,
+    26,
+    "無限模式 最佳 26 樓"
+   ]
+  },
+  "mobile: note": {
+   "ok": true,
+   "info": "caps do not record (no crash); best=50"
+  },
+  "mobile: daily seed deterministic same date (also after reload)": {
+   "ok": true,
+   "info": 1989896947
+  },
+  "mobile: daily layout differs on another date (28 dates → 28 layouts)": {
+   "ok": true,
+   "info": [
+    1989896947,
+    103843573,
+    28
+   ]
+  },
+  "mobile: daily replay identical for same date, different for other date": {
+   "ok": true,
+   "info": [
+    23,
+    23,
+    24
+   ]
+  },
+  "mobile: streak: 1,same-day keeps 1,2,3,gap resets to 1 (max kept 3)": {
+   "ok": true,
+   "info": {
+    "date": "2026-12-18",
+    "best": 0,
+    "last": "2026-12-18",
+    "streak": 1,
+    "maxStreak": 3,
+    "runs": 5
+   }
+  },
+  "mobile: streak display: alive next day, broken after a missed day": {
+   "ok": true,
+   "info": [
+    1,
+    0,
+    "每日挑戰　12/19 今天還沒玩　連續 1 天"
+   ]
+  },
+  "mobile: streak across month/year boundary": {
+   "ok": true,
+   "info": [
+    "2027-01-01",
+    "2027-02-28",
+    5
+   ]
+  },
+  "mobile: daily best kept over worse retries, shown on hub with date; next day starts fresh": {
+   "ok": true,
+   "info": [
+    23,
+    23,
+    "每日挑戰　12/14 今日最佳 23 樓　連續 1 天",
+    "每日挑戰　12/15 今天還沒玩　連續 1 天"
+   ]
+  },
+  "mobile: daily result shows today's best + streak days + date": {
+   "ok": true,
+   "info": [
+    "沒疊上　1 樓",
+    "今天（12/14）最佳 23 樓，連續玩了 1 天。剛好對準 0 次。"
+   ]
+  },
+  "mobile: daily: retry button restarts instantly": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "daily",
+    "id": "daily",
+    "floors": 0,
+    "t": 0.11666666666666665,
+    "u": 3.963
+   }
+  },
+  "mobile: 0 console errors": {
+   "ok": true,
+   "info": []
+  },
+  "desktop: fresh: modes locked with 破完 8 關解鎖": {
+   "ok": true,
+   "info": "闖關之後 | 無限模式 | 破完 8 關解鎖 | 每日挑戰　12/14 | 破完 8 關解鎖"
+  },
+  "desktop: fresh: modes below levels": {
+   "ok": true,
+   "info": null
+  },
+  "desktop: compat: old save kept & modes locked": {
+   "ok": true,
+   "info": [
+    "best",
+    "muted",
+    "extra_old_field",
+    "endless",
+    "daily"
+   ]
+  },
+  "desktop: cleared: modes unlocked & shown above levels": {
+   "ok": true,
+   "info": "闖關完成，接下來玩這個 | 無限模式 | 還沒玩過，越蓋越快 | 每日挑戰　12/14 | 今天還沒玩　連續 0 天"
+  },
+  "desktop: L8 win: primary button leads to endless": {
+   "ok": true,
+   "info": "挑戰無限模式"
+  },
+  "desktop: L8 primary click starts endless": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "floors": 0,
+    "t": 0.13333333333333333,
+    "u": 3.276
+   }
+  },
+  "desktop: endless result sheet shows score": {
+   "ok": true,
+   "info": "沒疊上　1 樓"
+  },
+  "desktop: endless: Enter restarts instantly (same mode)": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "endless",
+    "id": "endless",
+    "floors": 0,
+    "t": 0.11666666666666665,
+    "u": 2.8
+   }
+  },
+  "desktop: ads disabled": {
+   "ok": true,
+   "info": null
+  },
+  "desktop: endless ramp: speed rises with progress": {
+   "ok": true,
+   "info": [
+    3.56,
+    3.78,
+    5.94,
+    7.4
+   ]
+  },
+  "desktop: endless best saved, not lowered by worse run, survives reload": {
+   "ok": true,
+   "info": [
+    26,
+    26,
+    26,
+    "無限模式 最佳 26 樓"
+   ]
+  },
+  "desktop: note": {
+   "ok": true,
+   "info": "caps do not record (no crash); best=50"
+  },
+  "desktop: daily seed deterministic same date (also after reload)": {
+   "ok": true,
+   "info": 1989896947
+  },
+  "desktop: daily layout differs on another date (28 dates → 28 layouts)": {
+   "ok": true,
+   "info": [
+    1989896947,
+    103843573,
+    28
+   ]
+  },
+  "desktop: daily replay identical for same date, different for other date": {
+   "ok": true,
+   "info": [
+    23,
+    23,
+    24
+   ]
+  },
+  "desktop: streak: 1,same-day keeps 1,2,3,gap resets to 1 (max kept 3)": {
+   "ok": true,
+   "info": {
+    "date": "2026-12-18",
+    "best": 0,
+    "last": "2026-12-18",
+    "streak": 1,
+    "maxStreak": 3,
+    "runs": 5
+   }
+  },
+  "desktop: streak display: alive next day, broken after a missed day": {
+   "ok": true,
+   "info": [
+    1,
+    0,
+    "每日挑戰　12/19 今天還沒玩　連續 1 天"
+   ]
+  },
+  "desktop: streak across month/year boundary": {
+   "ok": true,
+   "info": [
+    "2027-01-01",
+    "2027-02-28",
+    5
+   ]
+  },
+  "desktop: daily best kept over worse retries, shown on hub with date; next day starts fresh": {
+   "ok": true,
+   "info": [
+    23,
+    23,
+    "每日挑戰　12/14 今日最佳 23 樓　連續 1 天",
+    "每日挑戰　12/15 今天還沒玩　連續 1 天"
+   ]
+  },
+  "desktop: daily result shows today's best + streak days + date": {
+   "ok": true,
+   "info": [
+    "沒疊上　1 樓",
+    "今天（12/14）最佳 23 樓，連續玩了 1 天。剛好對準 0 次。"
+   ]
+  },
+  "desktop: daily: retry button restarts instantly": {
+   "ok": true,
+   "info": {
+    "st": "play",
+    "mode": "daily",
+    "id": "daily",
+    "floors": 0,
+    "t": 0.11666666666666665,
+    "u": 3.963
+   }
+  },
+  "desktop: 0 console errors": {
+   "ok": true,
+   "info": []
+  }
+ },
+ "errors": {
+  "mobile": [],
+  "desktop": []
+ }
+}

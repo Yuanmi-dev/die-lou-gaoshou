@@ -37,7 +37,15 @@
   .pri{background:#2f6fb0;color:#fff!important}.sec{background:#e6ddd0}
   #menu{position:fixed;inset:0;z-index:9;overflow:auto;background:#1d3447;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
   #menu[hidden]{display:none}
-  #menu .in{max-width:520px;margin:0 auto}
+  #menu .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+  #menu .in>h1{order:0}#menu .in>.lead{order:1}#levels{order:3}#modes{order:4;margin-top:18px}#modes.on{order:2;margin:0 0 18px}#legal{order:5}
+  #modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #modes .mh{grid-column:1/-1;font-size:13px;color:#c8d0d8}
+  #modes.on .mh{color:#ffd88a;font-weight:700}
+  #modes button{border:0;border-radius:16px;padding:14px 12px;background:#f4efe6;color:#2b241c;text-align:left}
+  #modes button[disabled]{opacity:.42}
+  #modes button.go{background:#ffcf5a;box-shadow:0 0 0 3px rgba(255,207,90,.35)}
+  #modes .n{font-weight:800;font-size:16px;display:block}#modes .s{display:block;font-size:12px;color:#5a4e40;margin-top:4px;line-height:1.4}
   #menu h1{margin:8px 0 4px;font-size:30px}
   #menu .lead{margin:0 0 16px;color:#c8d0d8;font-size:14px;line-height:1.55}
   #levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -61,6 +69,7 @@
   <h1>疊樓高手</h1>
   <p class="lead">樓板會左右滑動，點畫面任何地方就放下。沒對準的部分會被切掉，樓會越來越窄；完全沒疊上就失敗。連續剛好對準，樓板會慢慢變寬回來。蓋到目標樓層就過關，失敗可以馬上再蓋，沒有廣告要等。</p>
   <div id="levels"></div>
+  <div id="modes"></div>
   <p id="legal">玩咖 WANT CAR<br>聯絡：hanfourhuang@gmail.com<br>這是 GitHub Pages 示範，廣告預留但預設關閉。</p>
 </div></div>
 <script src="game.js"></script>
