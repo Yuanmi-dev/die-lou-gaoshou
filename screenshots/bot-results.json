@@ -1,0 +1,566 @@
+{
+ "skilled": {
+  "driver": "skilled",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "skilled",
+    "id": 1,
+    "ok": true,
+    "stars": 3,
+    "time": 18.00000000000026,
+    "reason": "完工了",
+    "floors": 8,
+    "width": 1,
+    "perfects": 8
+   },
+   {
+    "driver": "skilled",
+    "id": 2,
+    "ok": true,
+    "stars": 3,
+    "time": 18.833333333333545,
+    "reason": "完工了",
+    "floors": 10,
+    "width": 1,
+    "perfects": 10
+   },
+   {
+    "driver": "skilled",
+    "id": 3,
+    "ok": true,
+    "stars": 3,
+    "time": 19.40000000000018,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 1,
+    "perfects": 12
+   },
+   {
+    "driver": "skilled",
+    "id": 4,
+    "ok": true,
+    "stars": 3,
+    "time": 25.19999999999985,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 1,
+    "perfects": 12
+   },
+   {
+    "driver": "skilled",
+    "id": 5,
+    "ok": true,
+    "stars": 3,
+    "time": 18.900000000000208,
+    "reason": "完工了",
+    "floors": 14,
+    "width": 1,
+    "perfects": 14
+   },
+   {
+    "driver": "skilled",
+    "id": 6,
+    "ok": true,
+    "stars": 3,
+    "time": 13.600000000000255,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 1,
+    "perfects": 12
+   },
+   {
+    "driver": "skilled",
+    "id": 7,
+    "ok": true,
+    "stars": 3,
+    "time": 26.399999999999782,
+    "reason": "完工了",
+    "floors": 16,
+    "width": 1,
+    "perfects": 16
+   },
+   {
+    "driver": "skilled",
+    "id": 8,
+    "ok": true,
+    "stars": 3,
+    "time": 21.866666666666706,
+    "reason": "完工了",
+    "floors": 16,
+    "width": 1,
+    "perfects": 16
+   }
+  ]
+ },
+ "late": {
+  "driver": "late",
+  "ok": false,
+  "rows": [
+   {
+    "driver": "late",
+    "id": 1,
+    "ok": true,
+    "stars": 3,
+    "time": 17.600000000000282,
+    "reason": "完工了",
+    "floors": 8,
+    "width": 0.73,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 2,
+    "ok": true,
+    "stars": 2,
+    "time": 18.333333333333574,
+    "reason": "完工了",
+    "floors": 10,
+    "width": 0.67,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 3,
+    "ok": true,
+    "stars": 2,
+    "time": 18.800000000000214,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 0.56,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 4,
+    "ok": true,
+    "stars": 2,
+    "time": 24.799999999999873,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 0.55,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 5,
+    "ok": true,
+    "stars": 1,
+    "time": 18.200000000000248,
+    "reason": "完工了",
+    "floors": 14,
+    "width": 0.3,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 6,
+    "ok": true,
+    "stars": 1,
+    "time": 13.000000000000226,
+    "reason": "完工了",
+    "floors": 12,
+    "width": 0.33,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 7,
+    "ok": true,
+    "stars": 1,
+    "time": 25.86666666666648,
+    "reason": "完工了",
+    "floors": 16,
+    "width": 0.28,
+    "perfects": 0
+   },
+   {
+    "driver": "late",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "time": 21.06666666666675,
+    "reason": "沒疊上",
+    "floors": 15,
+    "width": 0.03,
+    "perfects": 0
+   }
+  ]
+ },
+ "idle": {
+  "driver": "idle",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "idle",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "time": 50.01666666666511,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "time": 52.016666666664996,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "time": 53.01666666666494,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "time": 51.01666666666505,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "time": 52.016666666664996,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "time": 40.01666666666568,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "time": 53.01666666666494,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "idle",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "time": 46.01666666666534,
+    "reason": "逾時",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   }
+  ]
+ },
+ "full": {
+  "driver": "full",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "full",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "full",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "time": 0,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   }
+  ]
+ },
+ "mash": {
+  "driver": "mash",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "mash",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "time": 0.7000000000000005,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.04,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "time": 0.7000000000000005,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.08,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "time": 0.7000000000000005,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.11,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "time": 0.35,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "time": 0.7000000000000005,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.16,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "time": 0.7000000000000005,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.18,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "time": 0.35,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "mash",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "time": 0.35,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   }
+  ]
+ },
+ "random": {
+  "driver": "random",
+  "ok": true,
+  "rows": [
+   {
+    "driver": "random",
+    "id": 1,
+    "ok": false,
+    "stars": 0,
+    "time": 0.21666666666666665,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 2,
+    "ok": false,
+    "stars": 0,
+    "time": 0.21666666666666665,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 3,
+    "ok": false,
+    "stars": 0,
+    "time": 0.26666666666666666,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.02,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 4,
+    "ok": false,
+    "stars": 0,
+    "time": 0.21666666666666665,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 5,
+    "ok": false,
+    "stars": 0,
+    "time": 0.26666666666666666,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.05,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 6,
+    "ok": false,
+    "stars": 0,
+    "time": 0.26666666666666666,
+    "reason": "沒疊上",
+    "floors": 1,
+    "width": 0.04,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 7,
+    "ok": false,
+    "stars": 0,
+    "time": 0.21666666666666665,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   },
+   {
+    "driver": "random",
+    "id": 8,
+    "ok": false,
+    "stars": 0,
+    "time": 0.21666666666666665,
+    "reason": "沒疊上",
+    "floors": 0,
+    "width": 1,
+    "perfects": 0
+   }
+  ]
+ }
+}
