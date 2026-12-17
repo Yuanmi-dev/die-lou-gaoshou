@@ -17,7 +17,11 @@
 - 測試介面：`beatRun('endless'|'daily', {driver, seed, date, cap})`、`dailyHash(date)`、`setToday(date)`、`streakAfterPlay`；結果見 `screenshots/modes-test.json`。
 
 ## 架構
-- 純 HTML + Canvas + JavaScript，無外部相依，`index.html` + `game.js`。
+- 純 HTML + JavaScript：`index.html` + `game.js`（遊戲邏輯、關卡、模式、存檔、`window.__DIELOU__` 測試介面）+ `scene3d.js`（Three.js 3D 畫面）。
+- 3D 畫面：溫暖日光（半球光＋方向光）、柔和陰影、霧面粉彩材質、淡藍天空與遠方山丘。鏡頭是正面略俯的 3/4 視角，隨樓層上升平滑上移；手機直向時依樓板移動範圍自動調整距離，讓左右對齊看得清楚。首頁背景是一座慢慢左右轉動的粉彩小樓與小鎮。
+- 樓層是粉彩木屋樓板：本體、底部飾條與圓角屋簷會沿寬度方向縮放；正面窗戶、陽台、一樓小門是獨立零件，依目前寬度重新排列或隱藏（窄樓層只留一扇窗）。被切掉的部分會以同款樓板碎塊掉落旋轉。過關時頂樓會蓋上小斜屋頂。移動中的樓板吊在吊鉤下左右滑動。
+- 3D 模型全部由 Sculta 建置，`.sculta` 原始檔與 `.glb` 都在 `assets/models/`：`floor`（樓層）、`roof`（頂樓屋頂）、`crane`（吊鉤與吊繩）、`town`（果樹、路燈、籬笆、花、灌木）。預覽圖在 `assets/models/previews/`。重新匯出：`npx -y sculta-3d eval --strict --scene --out floor.glb --render previews/floor-quad.png --view quad < floor.sculta`。
+- Three.js（v0.170.0）只放必要檔案在 `vendor/`（`three.module.min.js`、`addons/loaders/GLTFLoader.js`、`addons/utils/BufferGeometryUtils.js`、`LICENSE`），用 importmap 以相對路徑載入，GitHub Pages 子路徑可直接執行。載入中顯示「載入小鎮中…」；模型載入失敗時以簡單方塊代替，不會黑屏。
 - 固定 60 Hz 更新，`pointerdown` 立即放下，沒有點擊延遲；切到背景自動暫停；音效用 Web Audio 合成。
 - 進度存在 localStorage。
 

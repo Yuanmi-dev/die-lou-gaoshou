@@ -1,4 +1,4 @@
-/* 疊樓高手 — 點一下放下滑動的樓板，對準才不會被切掉。vanilla canvas。 */
+/* 疊樓高手 — 點一下放下滑動的樓板，對準才不會被切掉。vanilla 遊戲邏輯；3D 畫面由 scene3d.js（Three.js + Sculta 模型）繪製。 */
 (function () {
   "use strict";
 
@@ -78,7 +78,7 @@
   function dailySetup(date) { return { date: date, seed: hashStr("dielou-daily-" + date) }; }
 
   const $ = function (id) { return document.getElementById(id); };
-  const canvas = $("c"), ctx = canvas.getContext("2d");
+  const canvas = $("c");
   const el = {
     hud: $("hud"), hudTitle: $("hudTitle"), hudSub: $("hudSub"), btnMute: $("btnMute"), btnPause: $("btnPause"),
     hint: $("hint"), hintText: $("hintText"), sheet: $("sheet"), resTitle: $("resTitle"), resStars: $("resStars"),
@@ -374,75 +374,11 @@
 
   // ---------- 繪圖 ----------
   let W = 0, H = 0;
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  const HUES = ["#c0563b", "#d9733f", "#e08a4a", "#e9a94f", "#f0c05a", "#a7c46a", "#6fb07a", "#4f9a94", "#4a7fb0", "#6a68b0", "#9a5fa8", "#c0587f"];
-  function floorColor(i) { return HUES[i % HUES.length]; }
-  function drawFloor(x, w, y, c, sc, cx, by, alpha) {
-    const px = cx + (x - w / 2) * sc, py = by - (y + 1) * CFG.BH * sc, pw = w * sc, ph = CFG.BH * sc;
-    ctx.globalAlpha = alpha == null ? 1 : alpha;
-    ctx.fillStyle = floorColor(c); ctx.fillRect(px, py, pw, ph);
-    ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(px, py, pw, ph * 0.16);
-    ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.fillRect(px, py + ph * 0.84, pw, ph * 0.16);
-    // 窗戶
-    const win = Math.max(1, Math.floor(w / 0.8));
-    ctx.fillStyle = "rgba(255,248,220,.75)";
-    for (let k = 0; k < win; k++) {
-      const wx = px + (k + 0.5) * pw / win - ph * 0.14;
-      if (wx > px + 2 && wx + ph * 0.28 < px + pw - 2) ctx.fillRect(wx, py + ph * 0.3, ph * 0.28, ph * 0.38);
-    }
-    ctx.globalAlpha = 1;
-  }
-  function draw() {
-    if (!level) return;
-    const h = floors();
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    const k = Math.min(1, h / 18);
-    g.addColorStop(0, k > 0.6 ? "#2a3f73" : "#7fb3d5"); g.addColorStop(1, k > 0.6 ? "#e6a36a" : "#d8ecf5");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const sc = Math.min(W * 0.92 / (level.A * 2), 46);
-    const targetCam = Math.max(0, h - 5);
-    cam += (targetCam - cam) * 0.12;
-    const cx = W / 2;
-    const by = H - Math.max(120, H * 0.16) + cam * CFG.BH * sc;
-    // 遠景城市
-    ctx.fillStyle = "rgba(60,80,110,.25)";
-    for (let i = 0; i < 12; i++) {
-      const bw = W / 10, bh = 60 + ((i * 53) % 90);
-      ctx.fillRect(i * bw - 10, by - bh + cam * sc * 0.6 * CFG.BH - 0, bw - 6, bh + 400);
-    }
-    ctx.fillStyle = "#6d8a4f"; ctx.fillRect(0, by, W, H);
-    ctx.fillStyle = "#8a7a64"; ctx.fillRect(cx - level.w0 * sc / 2 - 8, by, level.w0 * sc + 16, 10);
-    // 目標樓層線
-    const gy = by - (level.goal + 1) * CFG.BH * sc;
-    if (mode === "level" && gy > -10) {
-      ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.setLineDash([8, 8]); ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left"; ctx.fillText("目標 " + level.goal + " 樓", 12, gy - 6);
-    }
-    for (let i = 0; i < stack.length; i++) {
-      const f = stack[i];
-      drawFloor(f.x, f.w, i, f.c, sc, cx, by);
-    }
-    if (mover && st === "play") {
-      drawFloor(mover.x, mover.w, h + 1, stack.length, sc, cx, by);
-      // 對準輔助：塔頂邊緣淡線
-      ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
-      const T = top();
-      [T.x - T.w / 2, T.x + T.w / 2].forEach(function (ex) { const X = cx + ex * sc; ctx.beginPath(); ctx.moveTo(X, by - (h + 1) * sc); ctx.lineTo(X, by - (h + 3) * sc); ctx.stroke(); });
-    }
-    chunks.forEach(function (c) { drawFloor(c.x, c.w, c.y, c.c, sc, cx, by, 0.9); });
-    if (flash && flash.t > 0) {
-      ctx.globalAlpha = Math.min(1, flash.t * 2);
-      ctx.fillStyle = "#fff"; ctx.font = "bold 26px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(flash.text, cx, by - (h + 3) * sc);
-      ctx.globalAlpha = 1;
-    }
-  }
+  function resize() { W = window.innerWidth; H = window.innerHeight; }
+  // 舊的 Canvas 2D 繪圖已改由 scene3d.js 以 Three.js 繪製；這裡只提供每幀狀態快照。
+  window.__DIELOU_VIEW__ = function () {
+    return { st: st, mode: mode, level: level, stack: stack, mover: mover, chunks: chunks, flash: flash, result: result, t: t, paused: paused };
+  };
 
   let last = 0, acc = 0;
   function loop(ts) {
@@ -456,7 +392,6 @@
     chunks.forEach(function (c) { c.vy += 18 * dt; c.y -= c.vy * dt; c.x += c.vx * dt; });
     chunks = chunks.filter(function (c) { return c.y > -30; });
     if (flash) flash.t -= dt;
-    if (st !== "menu") draw();
   }
 
   // 輸入：pointerdown 立即放下（畫面任何地方）

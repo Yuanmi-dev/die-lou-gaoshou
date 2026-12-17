@@ -1,0 +1,61 @@
+# town: little town base props for the stacking game: fruit tree, round-globe lamp post,
+# picket fence, flowers, bushes. Z-up. Each prop sits around the origin; Three.js clones and places them.
+bark   = (0.60, 0.42, 0.28)
+leaf   = (0.50, 0.73, 0.40)
+leaf2  = (0.58, 0.79, 0.45)
+leaf3  = (0.44, 0.67, 0.37)
+peach  = (0.98, 0.62, 0.45)
+iron   = (0.30, 0.42, 0.38)
+iron2  = (0.36, 0.48, 0.43)
+glow   = (1.0, 0.90, 0.62)
+cream  = (0.98, 0.95, 0.87)
+petal1 = (0.97, 0.66, 0.74)
+petal2 = (0.99, 0.84, 0.40)
+petal3 = (0.98, 0.97, 0.94)
+bushc  = (0.55, 0.76, 0.42)
+
+# --- fruit tree ---
+tree_trunk = cone(0.27, 0.17, 1.45, segs=24, z0=0) | smooth(40) | mat("tree_bark", color=bark, roughness=0.86)
+tree_roots = cone(0.36, 0.25, 0.28, segs=24, z0=0) | smooth(40) | mat("tree_bark", color=bark, roughness=0.86)
+tree_c0 = sphere(0.95, segs=28, rings=20) | scale(1.08, 1.08, 0.92) | move(0, 0, 2.15) | smooth(60) | mat("tree_leaf", color=leaf, roughness=0.84)
+tree_c1 = sphere(0.66, segs=24, rings=16) | move(-0.66, 0.10, 1.95) | smooth(60) | mat("tree_leaf_b", color=leaf3, roughness=0.84)
+tree_c2 = sphere(0.68, segs=24, rings=16) | move(0.66, -0.08, 2.00) | smooth(60) | mat("tree_leaf_b", color=leaf3, roughness=0.84)
+tree_c3 = sphere(0.64, segs=24, rings=16) | move(0.05, 0.62, 2.02) | smooth(60) | mat("tree_leaf_c", color=leaf2, roughness=0.84)
+tree_c4 = sphere(0.62, segs=24, rings=16) | move(-0.05, -0.64, 1.98) | smooth(60) | mat("tree_leaf_c", color=leaf2, roughness=0.84)
+tree_c5 = sphere(0.66, segs=24, rings=16) | scale(1, 1, 0.9) | move(0.02, 0.02, 2.78) | smooth(60) | mat("tree_leaf_top", color=leaf2, roughness=0.84)
+tree_fruit = union([sphere(0.15, segs=16, rings=12) | move(x, y, z) | smooth(60) for (x, y, z) in [(-0.24, -0.81, 1.51), (0.36, -0.71, 1.53), (0.78, -0.57, 1.73), (-0.81, -0.64, 1.75), (-0.23, -0.98, 2.49), (1.18, -0.05, 2.00), (-1.20, 0.05, 1.95)]])
+  | mat("tree_fruit", color=peach, roughness=0.70)
+
+# --- round-globe lamp post ---
+lamp_foot = revolve([(0,0),(0.24,0),(0.26,0.05),(0.22,0.14),(0.13,0.22),(0.09,0.30),(0,0.30)], segs=24) | smooth(40)
+  | mat("lamp_iron", color=iron, roughness=0.55)
+lamp_pole = cyl(0.06, 2.10, segs=16, z0=0.25) | smooth(40) | mat("lamp_iron", color=iron, roughness=0.55)
+lamp_collar = sphere(0.11, segs=20) | scale(1,1,0.7) | move(0, 0, 1.25) | smooth(60) | mat("lamp_iron_b", color=iron2, roughness=0.55)
+lamp_cup = cone(0.09, 0.24, 0.22, segs=24, z0=2.30) | smooth(40) | mat("lamp_iron", color=iron, roughness=0.55)
+lamp_globe = sphere(0.30, segs=28, rings=18) | scale(1, 1, 1.08) | move(0, 0, 2.78) | smooth(60)
+  | mat("lamp_glow", color=glow, roughness=0.40, emissive=(1.0, 0.82, 0.48), emissive_strength=0.6)
+lamp_cap = cone(0.26, 0.04, 0.20, segs=24, z0=3.02) | smooth(40) | mat("lamp_iron", color=iron, roughness=0.55)
+lamp_finial = sphere(0.06, segs=16) | move(0, 0, 3.24) | smooth(60) | mat("lamp_iron_b", color=iron2, roughness=0.5)
+
+# --- picket fence, 3 units long along X, centred ---
+fence_posts = union([box(0.16, 0.16, 1.05, at=(x, 0, 0.52)) | bevel(all, 0.04, segs=3) for x in [-1.5, 1.5]])
+  | smooth(40) | mat("fence", color=cream, roughness=0.84)
+fence_rails = union([box(3.0, 0.07, 0.10, at=(0, 0.06, z)) | bevel(all, 0.03, segs=2) for z in [0.34, 0.74]])
+  | mat("fence", color=cream, roughness=0.84)
+fence_pickets = union([box(0.16, 0.06, 0.86, at=(-1.2 + 0.4*i, -0.02, 0.43)) | bevel(vertical, 0.03, segs=2) for i in range(7)]
+  + [cone(0.115, 0.0, 0.14, segs=4, z0=0.86, at=(-1.2 + 0.4*i, -0.02, 0)) | rot(0, 0, 45) for i in range(7)])
+  | mat("fence", color=cream, roughness=0.84)
+
+# --- flowers (3 colours) ---
+fl_stems = union([cyl(0.025, 0.30, segs=8, z0=0, at=(x, 0, 0)) for x in [-0.22, 0, 0.22]]) | mat("fl_stem", color=leaf3, roughness=0.8)
+pink_heads = union([sphere(0.07, segs=12, rings=8) | move(-0.22 + 0.22*(j // 6) + 0.075*cos((j % 6)*pi/3), 0.075*sin((j % 6)*pi/3), 0.33) for j in range(18)]
+  + [sphere(0.05, segs=12, rings=8) | move(-0.22 + 0.22*k, 0, 0.36) for k in range(3)]) | smooth(60) | mat("fl_pink", color=petal1, roughness=0.75)
+yellow_heads = union([sphere(0.07, segs=12, rings=8) | move(-0.22 + 0.22*(j // 6) + 0.075*cos((j % 6)*pi/3), 0.075*sin((j % 6)*pi/3), 0.33) for j in range(18)]
+  + [sphere(0.05, segs=12, rings=8) | move(-0.22 + 0.22*k, 0, 0.36) for k in range(3)]) | smooth(60) | mat("fl_yellow", color=petal2, roughness=0.75)
+white_heads = union([sphere(0.07, segs=12, rings=8) | move(-0.22 + 0.22*(j // 6) + 0.075*cos((j % 6)*pi/3), 0.075*sin((j % 6)*pi/3), 0.33) for j in range(18)]
+  + [sphere(0.05, segs=12, rings=8) | move(-0.22 + 0.22*k, 0, 0.36) for k in range(3)]) | smooth(60) | mat("fl_white", color=petal3, roughness=0.75)
+
+# --- round bush ---
+bush_a = sphere(0.55, segs=24, rings=16) | scale(1, 1, 0.8) | move(0, 0, 0.42) | smooth(60) | mat("bush", color=bushc, roughness=0.86)
+bush_b = sphere(0.38, segs=20, rings=14) | move(0.42, 0.1, 0.30) | smooth(60) | mat("bush_b", color=leaf2, roughness=0.86)
+bush_c = sphere(0.36, segs=20, rings=14) | move(-0.40, -0.08, 0.28) | smooth(60) | mat("bush_b", color=leaf3, roughness=0.86)

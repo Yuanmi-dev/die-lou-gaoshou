@@ -1,0 +1,79 @@
+# floor: pastel candy town-house floor slab for the stacking game. Z-up, front faces -Y.
+# Nominal width 6.0 (X), depth 2.6 (Y), height 1.0 (Z), origin at bottom centre.
+# body / trim / eave are scaled along X in Three.js when the slab is cut; windows, balcony
+# and the door are separate parts that Three.js re-lays out (or hides) according to the width.
+wall   = (0.99, 0.97, 0.92)
+trim   = (0.98, 0.93, 0.82)
+eavec  = (0.96, 0.72, 0.74)
+frame  = (0.99, 0.98, 0.94)
+glass  = (0.62, 0.82, 0.88)
+wood   = (0.80, 0.60, 0.40)
+woodd  = (0.70, 0.50, 0.33)
+doorc  = (0.62, 0.78, 0.66)
+gold   = (0.95, 0.78, 0.38)
+flower = (0.97, 0.60, 0.68)
+leaf   = (0.52, 0.74, 0.42)
+
+# rounded main body (cream, tinted per floor in Three.js)
+body = box(5.80, 2.40, 0.84, at=(0, 0, 0.46)) | bevel(all, 0.10, segs=4)
+  | smooth(40) | mat("body", color=wall, roughness=0.85)
+
+# bottom trim band
+trim_b = box(5.94, 2.54, 0.10, at=(0, 0, 0.05)) | bevel(all, 0.045, segs=3)
+  | smooth(40) | mat("trim", color=trim, roughness=0.84)
+
+# rounded overhanging eave (top, pastel, tinted per floor)
+eave = box(6.00, 2.60, 0.18, at=(0, 0, 0.91)) | bevel(all, 0.085, segs=5)
+  | smooth(40) | mat("eave", color=eavec, roughness=0.80)
+
+# --- windows (front): three separate window groups; Three.js moves / hides / clones them by width ---
+wL_frame = box(0.70, 0.08, 0.58, at=(-2.30, -1.20, 0.47)) | bevel(all, 0.035, segs=3)
+  | smooth(40) | mat("frame", color=frame, roughness=0.82)
+wL_glass = box(0.54, 0.08, 0.42, at=(-2.30, -1.225, 0.47)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("glass", color=glass, roughness=0.35)
+wL_bar = union([box(0.04, 0.03, 0.42, at=(-2.30, -1.26, 0.47)), box(0.54, 0.03, 0.04, at=(-2.30, -1.26, 0.47))])
+  | mat("frame", color=frame, roughness=0.82)
+wC_frame = box(0.70, 0.08, 0.58, at=(0.00, -1.20, 0.47)) | bevel(all, 0.035, segs=3)
+  | smooth(40) | mat("frame", color=frame, roughness=0.82)
+wC_glass = box(0.54, 0.08, 0.42, at=(0.00, -1.225, 0.47)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("glass", color=glass, roughness=0.35)
+wC_bar = union([box(0.04, 0.03, 0.42, at=(0.00, -1.26, 0.47)), box(0.54, 0.03, 0.04, at=(0.00, -1.26, 0.47))])
+  | mat("frame", color=frame, roughness=0.82)
+wR_frame = box(0.70, 0.08, 0.58, at=(2.30, -1.20, 0.47)) | bevel(all, 0.035, segs=3)
+  | smooth(40) | mat("frame", color=frame, roughness=0.82)
+wR_glass = box(0.54, 0.08, 0.42, at=(2.30, -1.225, 0.47)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("glass", color=glass, roughness=0.35)
+wR_bar = union([box(0.04, 0.03, 0.42, at=(2.30, -1.26, 0.47)), box(0.54, 0.03, 0.04, at=(2.30, -1.26, 0.47))])
+  | mat("frame", color=frame, roughness=0.82)
+
+# side windows (on the right face +X), visible from the 3/4 camera
+side_frame = box(0.08, 0.66, 0.56, at=(2.90, 0.05, 0.47)) | bevel(all, 0.035, segs=3)
+  | smooth(40) | mat("frame", color=frame, roughness=0.82)
+side_glass = box(0.08, 0.50, 0.40, at=(2.925, 0.05, 0.47)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("glass", color=glass, roughness=0.35)
+
+# --- small balcony in the middle of the front ---
+bal_floor = box(1.20, 0.50, 0.09, at=(0, -1.42, 0.17)) | bevel(all, 0.04, segs=3)
+  | smooth(40) | mat("wood", color=wood, roughness=0.82)
+bal_rail = box(1.20, 0.07, 0.07, at=(0, -1.63, 0.50)) | bevel(all, 0.03, segs=3)
+  | smooth(40) | mat("wood_light", color=trim, roughness=0.82)
+bal_posts = union([cyl(0.035, 0.30, segs=12, z0=0.20, at=(x, -1.63, 0)) for x in [-0.55, -0.28, 0, 0.28, 0.55]])
+  | smooth(40) | mat("wood", color=woodd, roughness=0.82)
+bal_sides = union([box(0.07, 0.46, 0.07, at=(x, -1.42, 0.50)) | bevel(all, 0.03, segs=3) for x in [-0.57, 0.57]])
+  | smooth(40) | mat("wood_light", color=trim, roughness=0.82)
+bal_box = box(0.90, 0.16, 0.14, at=(0, -1.60, 0.30)) | bevel(all, 0.04, segs=3)
+  | smooth(40) | mat("wood", color=wood, roughness=0.82)
+bal_flowers = union([sphere(0.075, segs=14, rings=10) | move(x, -1.62, 0.41) for x in [-0.32, -0.11, 0.11, 0.32]])
+  | smooth(60) | mat("flower", color=flower, roughness=0.75)
+bal_leaves = union([sphere(0.06, segs=12, rings=8) | scale(1.2, 0.8, 0.7) | move(x, -1.58, 0.38) for x in [-0.40, 0.0, 0.40]])
+  | smooth(60) | mat("leaf", color=leaf, roughness=0.8)
+
+# --- little arched door, used on the ground floor ---
+door_frame = extrude2d([(-0.40,0),(0.40,0),(0.40,0.42)] + [(0.40*cos(a*pi/180), 0.42 + 0.40*sin(a*pi/180)) for a in [20,40,60,80,100,120,140,160]] + [(-0.40,0.42)], -0.035, 0.035)
+  | rot(90,0,0) | move(0, -1.205, 0.10)
+  | smooth(40) | mat("frame", color=frame, roughness=0.82)
+door = extrude2d([(-0.31,0),(0.31,0),(0.31,0.42)] + [(0.31*cos(a*pi/180), 0.42 + 0.31*sin(a*pi/180)) for a in [20,40,60,80,100,120,140,160]] + [(-0.31,0.42)], -0.03, 0.03)
+  | rot(90,0,0) | move(0, -1.23, 0.10)
+  | smooth(40) | mat("door", color=doorc, roughness=0.78)
+door_knob = sphere(0.04, segs=16) | move(0.19, -1.27, 0.42) | smooth(60)
+  | mat("gold", color=gold, roughness=0.45)

@@ -1,0 +1,22 @@
+# crane: cute pastel tower-crane hook, pulley block and rope. Z-up.
+# Hook tip is around z=0.15; the rope runs up from z=1.55. The carried floor hangs under the hook.
+yellow = (0.97, 0.80, 0.40)
+yellowd= (0.90, 0.68, 0.30)
+steel  = (0.62, 0.66, 0.70)
+rope   = (0.80, 0.66, 0.46)
+cream  = (0.98, 0.95, 0.88)
+
+rope_main = cyl(0.055, 6.0, segs=12, z0=1.50) | smooth(40) | mat("rope", color=rope, roughness=0.9)
+
+# pulley block (rounded capsule-like housing)
+block = box(0.62, 0.40, 0.78, at=(0, 0, 1.18)) | bevel(all, 0.17, segs=6)
+  | smooth(40) | mat("block", color=yellow, roughness=0.72)
+block_stripe = box(0.66, 0.42, 0.12, at=(0, 0, 1.18)) | bevel(all, 0.05, segs=3)
+  | smooth(40) | mat("block_stripe", color=cream, roughness=0.75)
+wheel = cyl(0.17, 0.46, segs=24, axis="y", at=(0, 0, 1.36)) | smooth(40)
+  | mat("wheel", color=steel, roughness=0.5)
+
+# swivel + hook (hook curve in the X-Z plane, opening to +X)
+swivel = cyl(0.09, 0.26, segs=16, z0=0.56) | smooth(40) | mat("steel", color=steel, roughness=0.5)
+hook = tube([(0, 0, 0.60), (0, 0, 0.40), (0, 0, 0.24)] + [(0.17 - 0.17*cos(a*pi/180), 0, 0.24 - 0.17*sin(a*pi/180)) for a in [15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240,255]], r=0.055)
+  | smooth(50) | mat("steel", color=steel, roughness=0.5)
