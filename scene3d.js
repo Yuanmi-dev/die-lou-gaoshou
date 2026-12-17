@@ -374,10 +374,10 @@ function init() {
       menuAngle += dt * 0.25;
       menuTower.rotation.y = Math.sin(menuAngle) * 0.35;
       baseStone.scale.set(3.7, 1, 2.1);
-      const d = portrait ? 1.0 : 0.86;
-      camera.fov = portrait ? 36 : 34;
-      camera.position.set(7.0 * d, 9.2, 22.5 * d);
-      camera.lookAt(0, 3.25, 0);
+      const d = portrait ? 1.18 : 0.86;
+      camera.fov = portrait ? 38 : 34;
+      camera.position.set(7.0 * d, portrait ? 7.6 : 9.2, 23.0 * d);
+      camera.lookAt(0, portrait ? 0.35 : 3.25, 0);
       scene.fog.near = 40; scene.fog.far = 90;
       camera.updateProjectionMatrix();
       sun.position.set(6, 12, 7); sun.target.position.set(0, 2, 0);
